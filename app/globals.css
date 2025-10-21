@@ -1,0 +1,39 @@
+h2 {
+  font-family: var(--font-rockwell) !important;
+}
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Prevent horizontal overflow */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* Estilos customizados para o Leaflet */
+.leaflet-container {
+  font-family: var(--font-ibm-plex-sans), Arial, Helvetica, sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 4px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+:root {
+  --color-primary-dark: #091134;
+  --color-primary: #1a2742;
+  --color-accent: #84a0ba;
+  --color-blue: #e0ecf5;
+  --color-gray: #7f7f7f;
+}
+
+body {
+  font-family: var(--font-ibm-plex-sans), Arial, Helvetica, sans-serif;
+}
