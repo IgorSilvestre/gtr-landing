@@ -47,12 +47,15 @@ const Acquisitions: React.FC = () => {
   }, []);
 
   return (
-    <section className="bg-[#1A2742] relative">
+    <section
+      id="acquisitions"
+      className="bg-[#1A2742] relative scroll-mt-[260px] lg:scroll-mt-[80px]"
+    >
       <div className="hidden lg:flex min-h-screen">
         <motion.div
           ref={imageAnimation.ref}
           style={imageAnimation.style}
-          className="lg:w-[525px] relative"
+          className="lg:w-[525px] xl:w-[36vw] relative"
         >
           <Image
             src="/Desktop/mea/aquisitions.webp"

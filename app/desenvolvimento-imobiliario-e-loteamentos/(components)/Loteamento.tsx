@@ -12,7 +12,10 @@ const Loteamento = () => {
     useScrollAnimation();
   const { ref: mobileImageRef, style: mobileImageStyle } = useScrollAnimation();
   return (
-    <section className="bg-[var(--color-primary-dark)] lg:flex lg:flex-row lg:justify-between lg:h-[450px]">
+    <section
+      className="bg-[var(--color-primary-dark)] lg:flex lg:flex-row lg:justify-between lg:h-[450px] scroll-mt-[70px] lg:scroll-mt-[65px]"
+      id="loteamento"
+    >
       {/* Text Content */}
       <div className="flex flex-col justify-center px-[24px] lg:px-[76px] py-[60px] lg:py-[80px] ">
         <motion.p

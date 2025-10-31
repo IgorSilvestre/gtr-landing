@@ -1,11 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
-import {
-  useScrollAnimation,
-  useStaggeredScrollAnimation,
-} from "@/app/hooks/useScrollAnimation";
 
 const trustCards = [
   {
@@ -43,21 +38,14 @@ const trustCards = [
 ];
 
 export default function Trust() {
-  const leftCardAnimation = useScrollAnimation({ threshold: 0.3 });
-  const cardsAnimation = useStaggeredScrollAnimation(trustCards.length, {
-    threshold: 0.4,
-  });
+  // Animations removed — keeping markup and styles unchanged
 
   return (
     <section className="bg-[#091134] ">
       <div className="max-w-[1440px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2  h-auto lg:h-[808px]">
           {/* Left Content - Large Card */}
-          <motion.div
-            ref={leftCardAnimation.ref}
-            style={leftCardAnimation.style}
-            className="relative bg-white/5 h-[500px] lg:h-full backdrop-blur-sm px-[24px] py-[62px] md:px-[36px] lg:px-[75px] lg:pt-[89px] lg:pb-[58px] overflow-hidden flex flex-col justify-between"
-          >
+          <div className="relative bg-white/5 h-[500px] lg:h-full backdrop-blur-sm px-[24px] py-[62px] md:px-[36px] lg:px-[75px] lg:pt-[89px] lg:pb-[58px] overflow-hidden flex flex-col justify-between">
             {/* Blur Elements for text card */}
             <div className="absolute w-40 h-40 bg-[#E0ECF5]/15 rounded-full blur-3xl top-[-60px] right-[-60px]" />
             {/* Desktop blur */}
@@ -82,16 +70,12 @@ export default function Trust() {
                 operação.
               </p>
             </div>
-          </motion.div>
+          </div>
 
-          <div
-            ref={cardsAnimation.ref}
-            className="grid grid-cols-1 md:grid-cols-2  h-full"
-          >
-            {trustCards.map((card, index) => (
-              <motion.div
+          <div className="grid grid-cols-1 md:grid-cols-2  h-full">
+            {trustCards.map((card) => (
+              <div
                 key={card.id}
-                style={cardsAnimation.animations[index]}
                 className="relative bg-white/5 backdrop-blur-sm px-[24px] pt-[67px] pb-[47px] md:px-[36px] lg:px-[37px] lg:pt-[67px] lg:pb-[49px] overflow-hidden flex flex-col justify-between  h-[390px] lg:h-full"
               >
                 <div
@@ -142,7 +126,7 @@ export default function Trust() {
                     </p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

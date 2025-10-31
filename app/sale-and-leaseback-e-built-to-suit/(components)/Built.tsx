@@ -15,7 +15,10 @@ const Built = () => {
       className="bg-[#1A2742] lg:flex lg:flex-row lg:justify-between lg:h-[460px]"
     >
       {/* Text Content */}
-      <div className="flex flex-col justify-center px-[24px] lg:px-[76px] py-[60px] lg:py-[80px] ">
+      <div
+        id="built"
+        className="flex flex-col justify-center px-[24px] lg:px-[76px] py-[60px] lg:py-[80px] scroll-mt-[80px] lg:scroll-mt-[140px]"
+      >
         <p
           style={{ fontFamily: "var(--font-rockwell)" }}
           className="text-[24px] lg:text-[32px] text-[#FFFFFF] leading-[130%] font-normal lg:max-w-[622px] mb-[25px]  max-w-[279px]"

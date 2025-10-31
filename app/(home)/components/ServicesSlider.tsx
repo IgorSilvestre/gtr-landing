@@ -14,7 +14,7 @@ const services = [
       "Buscando vantagem competitiva ou sinergia, muitas empresas realizam fusões e aquisições (M&A).",
     image: "/Desktop/Home/slide1.webp",
     mobileImage: "/Desktop/Home/slide1.webp",
-    link: "/servicos/fusoes-aquisicoes",
+    link: "/m&a-e-estruturacao-financeira",
   },
   {
     id: 2,
@@ -23,7 +23,7 @@ const services = [
       "A Capital Rápido é uma Joint Venture entre a GTR Investimentos e a BNO Investimentos.",
     image: "/Desktop/Home/slide2.webp",
     mobileImage: "/Desktop/Home/slide2.webp",
-    link: "/servicos/credito-estruturacao",
+    link: "/m&a-e-estruturacao-financeira",
   },
   {
     id: 3,
@@ -32,7 +32,7 @@ const services = [
       "Somos líderes no mercado brasileiro de Sale and Leaseback, respondendo por 31% das operações entre 2016 e 2019.",
     image: "/Desktop/Home/slide3.webp",
     mobileImage: "/Desktop/Home/slide3.webp",
-    link: "/servicos/sale-leaseback",
+    link: "/sale-and-leaseback-e-built-to-suit",
   },
   {
     id: 4,
@@ -41,7 +41,7 @@ const services = [
       "Cada vez mais utilizado, o built to suit é um contrato de locação no qual uma empresa encomenda a construção ou a reforma de imóvel para atender às suas necessidades",
     image: "/Desktop/Home/slide4.webp",
     mobileImage: "/Desktop/Home/slide4.webp",
-    link: "/servicos/built-to-suit",
+    link: "/sale-and-leaseback-e-built-to-suit",
   },
   {
     id: 5,
@@ -50,7 +50,7 @@ const services = [
       "Assessoria especializada para expansão imobiliária nos segmentos comercial, logístico e industrial.",
     image: "/Desktop/Home/slide5.webp",
     mobileImage: "/Desktop/Home/slide5.webp",
-    link: "/servicos/desenvolvimento-comercial",
+    link: "/desenvolvimento-imobiliario-e-loteamentos",
   },
   {
     id: 6,
@@ -59,7 +59,7 @@ const services = [
       "No setor imobiliário, operamos com foco em loteamentos residenciais e empreendimentos verticais, conectando investidores estratégicos a projetos com alto potencial de valorização.",
     image: "/Desktop/Home/slide6.webp",
     mobileImage: "/Desktop/Home/slide6.webp",
-    link: "/servicos/loteamentos-incorporacao",
+    link: "/desenvolvimento-imobiliario-e-loteamentos",
   },
   {
     id: 7,
@@ -68,7 +68,7 @@ const services = [
       "Atuamos no setor de energia, oferecendo soluções sob medida para grandes consumidores e investidores.",
     image: "/Desktop/Home/slide7.webp",
     mobileImage: "/Desktop/Home/slide7.webp",
-    link: "/servicos/energia",
+    link: "/energia",
   },
 ];
 
@@ -135,6 +135,15 @@ export default function ServicesSlider() {
     ? [services[currentSlide]]
     : [services[currentSlide], services[(currentSlide + 1) % services.length]];
 
+  const fragmentMap: Record<number, string | undefined> = {
+    1: "acquisitions",
+    2: "credit",
+    3: "sale-section",
+    4: "built",
+    5: "development",
+    6: "loteamento",
+  };
+
   return (
     <section
       ref={sectionRef}
@@ -193,44 +202,51 @@ export default function ServicesSlider() {
               />
             </svg>
           </button>
-          {visibleServices.map((service, index) => (
-            <Link
-              key={`${service.id}-${currentSlide}`}
-              href={service.link}
-              className="service-slide block group relative h-[342px]  lg:h-[634px] overflow-hidden transition-transform duration-100 ease-out"
-            >
-              <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-110">
-                <Image
-                  src={isMobile ? service.mobileImage : service.image}
-                  alt={service.title}
-                  fill
-                  style={{ objectFit: "cover" }}
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  priority={index < 2}
-                />
-              </div>
+          {visibleServices.map((service, index) => {
+            const fragment = fragmentMap[service.id];
+            const href = fragment
+              ? `${service.link}#${fragment}`
+              : service.link;
 
-              <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors duration-300" />
-
-              <div className="absolute inset-0 flex flex-col justify-end p-[36px] lg:p-[30px] text-white">
-                <h2
-                  className="text-[24px] lg:text-[46px] font-light mb-[16px] leading-tight max-w-[230px] lg:max-w-[500px]"
-                  style={{ fontFamily: "var(--font-rockwell)" }}
-                >
-                  {service.title}
-                </h2>
-                <p className="text-[16px] lg:text-[18px] leading-relaxed font-light mb-8 max-w-[546px]">
-                  {service.description}
-                </p>
-
-                <div className="inline-flex items-center border-b border-white transition cursor-pointer gap-[15px] group-hover:gap-[18px] w-fit">
-                  <span className="text-white text-[16px] lg:text-[18px] font-normal ">
-                    SAIBA MAIS
-                  </span>
+            return (
+              <Link
+                key={`${service.id}-${currentSlide}`}
+                href={href}
+                className="service-slide block group relative h-[342px]  lg:h-[634px] overflow-hidden transition-transform duration-100 ease-out"
+              >
+                <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-110">
+                  <Image
+                    src={isMobile ? service.mobileImage : service.image}
+                    alt={service.title}
+                    fill
+                    style={{ objectFit: "cover" }}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    priority={index < 2}
+                  />
                 </div>
-              </div>
-            </Link>
-          ))}
+
+                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors duration-300" />
+
+                <div className="absolute inset-0 flex flex-col justify-end p-[36px] lg:p-[30px] text-white">
+                  <h2
+                    className="text-[24px] lg:text-[46px] font-light mb-[16px] leading-tight max-w-[230px] lg:max-w-[500px]"
+                    style={{ fontFamily: "var(--font-rockwell)" }}
+                  >
+                    {service.title}
+                  </h2>
+                  <p className="text-[16px] lg:text-[18px] leading-relaxed font-light mb-8 max-w-[546px]">
+                    {service.description}
+                  </p>
+
+                  <div className="inline-flex items-center border-b border-white transition cursor-pointer gap-[15px] group-hover:gap-[18px] w-fit">
+                    <span className="text-white text-[16px] lg:text-[18px] font-normal ">
+                      SAIBA MAIS
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </motion.div>
     </section>

@@ -15,7 +15,10 @@ const Development: React.FC = () => {
   const { ref: mobileImageRef, style: mobileImageStyle } = useScrollAnimation();
 
   return (
-    <section className="bg-[#84A0BA] relative">
+    <section
+      id="development"
+      className="bg-[#84A0BA] relative scroll-mt-[260px] lg:scroll-mt-[80px]"
+    >
       <div className="hidden lg:flex ">
         <motion.div
           className="lg:w-[680px] relative"

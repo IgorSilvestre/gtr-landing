@@ -9,7 +9,10 @@ const SaleSection = () => {
   const sectionAnimation = useScrollAnimation({ threshold: 0.3 });
 
   return (
-    <section className="bg-[#E0ECF5]">
+    <section
+      id="sale-section"
+      className="bg-[#E0ECF5] scroll-mt-[260px] lg:scroll-mt-[80px]"
+    >
       <motion.div
         ref={sectionAnimation.ref}
         style={sectionAnimation.style}

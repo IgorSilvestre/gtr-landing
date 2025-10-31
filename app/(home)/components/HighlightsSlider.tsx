@@ -86,7 +86,14 @@ export default function HighlightsSlider() {
 
   const scrollToNext = () => {
     if (sliderRef.current) {
-      const cardWidth = window.innerWidth < 768 ? window.innerWidth - 48 : 400; // vw-48px for mobile, 400px for desktop
+      let cardWidth;
+      if (window.innerWidth < 768) {
+        cardWidth = window.innerWidth - 48; // vw-48px for mobile
+      } else if (window.innerWidth >= 1536) {
+        cardWidth = window.innerWidth * 0.26; // 26vw for 2xl screens
+      } else {
+        cardWidth = 400; // md and lg screens
+      }
       const gap = 24; // gap-6 = 24px
       sliderRef.current.scrollBy({
         left: cardWidth + gap,
@@ -97,7 +104,14 @@ export default function HighlightsSlider() {
 
   const scrollToPrev = () => {
     if (sliderRef.current) {
-      const cardWidth = window.innerWidth < 768 ? window.innerWidth - 48 : 400; // vw-48px for mobile, 400px for desktop
+      let cardWidth;
+      if (window.innerWidth < 768) {
+        cardWidth = window.innerWidth - 48; // vw-48px for mobile
+      } else if (window.innerWidth >= 1536) {
+        cardWidth = window.innerWidth * 0.26; // 26vw for 2xl screens
+      } else {
+        cardWidth = 400; // md and lg screens
+      }
       const gap = 24; // gap-6 = 24px
       sliderRef.current.scrollBy({
         left: -(cardWidth + gap),
@@ -175,7 +189,7 @@ export default function HighlightsSlider() {
             {highlights.map((highlight, index) => (
               <div
                 key={highlight.id}
-                className="group relative flex-shrink-0 w-[calc(100vw-48px)] md:w-[400px] h-[500px] lg:h-[500px] overflow-hidden cursor-pointer transition-transform duration-300 hover:scale-105 snap-center"
+                className="group relative flex-shrink-0 w-[calc(100vw-48px)] md:w-[400px] 2xl:w-[26vw] h-[500px] lg:h-[500px] 2xl:h-[32vw] overflow-hidden cursor-pointer transition-transform duration-300 hover:scale-105 snap-center"
                 onClick={() => {
                   if (
                     typeof window !== "undefined" &&
@@ -194,7 +208,7 @@ export default function HighlightsSlider() {
                     alt={highlight.title}
                     fill
                     style={{ objectFit: "cover" }}
-                    sizes="400px"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1536px) 400px, 26vw"
                     priority={index < 2}
                   />
                 </div>

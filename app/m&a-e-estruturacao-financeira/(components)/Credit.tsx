@@ -10,7 +10,11 @@ const Credit = () => {
   const imageAnimation = useScrollAnimation({ threshold: 0.4 });
 
   return (
-    <section className="bg-[#84A0BA] lg:flex lg:flex-row lg:justify-between lg:h-[460px]">
+    <section
+      id="credit"
+      style={{ scrollMarginTop: "80px" }}
+      className="bg-[#84A0BA] lg:flex lg:flex-row lg:justify-between lg:h-[460px]"
+    >
       {/* Text Content */}
       <motion.div
         ref={textAnimation.ref}
@@ -58,7 +62,7 @@ const Credit = () => {
             alt="Imagem crédito e estruturação financeira GTR"
             width={628}
             height={460}
-            className="w-[628px] h-[460px] object-cover"
+            className="w-[43vw] h-[460px] object-cover"
           />
         </div>
 

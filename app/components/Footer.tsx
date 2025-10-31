@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const Footer = () => {
   return (
@@ -19,12 +20,13 @@ const Footer = () => {
             </h3>
             <ul className="space-y-[15px]">
               <li>
-                <a
-                  href="#"
+                <Link
+                  href="/"
+                  style={{ fontFamily: "var(--font-rockwell)" }}
                   className="text-[13px] font-normal hover:opacity-80 transition-opacity"
                 >
                   Home
-                </a>
+                </Link>
               </li>
               <li>
                 <a
@@ -203,12 +205,12 @@ const Footer = () => {
             </h3>
             <ul className="space-y-[15px]">
               <li>
-                <a
-                  href="#"
+                <Link
+                  href="/"
                   className="text-[13px] font-normal hover:opacity-80 transition-opacity"
                 >
                   Home
-                </a>
+                </Link>
               </li>
               <li>
                 <a
